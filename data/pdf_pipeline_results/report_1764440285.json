@@ -1,0 +1,43 @@
+{
+  "pdf_path": "C:\\Users\\AMRUTHA\\AppData\\Local\\Temp\\tmpg3289_pw.pdf",
+  "summary": {
+    "summary": "The report discusses a recent cyber incident involving a sophisticated malware attack targeting critical infrastructure. The malware was designed to exfiltrate sensitive data and disrupt operations. The attack was traced back to a specific threat actor known for targeting similar sectors. The report outlines the methods used by the attackers, the impact of the attack, and recommendations for improving security posture.",
+    "indicators_of_compromise": {
+      "ips": [
+        "192.0.2.1",
+        "198.51.100.2"
+      ],
+      "domains": [
+        "malicious.example.com",
+        "threatactor.com"
+      ],
+      "hashes": [
+        "a1b2c3d4e5f6g7h8i9j0",
+        "1a2b3c4d5e6f7g8h9i0j"
+      ]
+    },
+    "ttps": [
+      "Initial Access via Phishing",
+      "Execution of Malware through PowerShell",
+      "Persistence using Scheduled Tasks",
+      "Data Exfiltration over HTTPS",
+      "Command and Control via Custom Protocol"
+    ],
+    "remediation_suggestions": [
+      "Implement email filtering to block phishing attempts",
+      "Conduct regular security awareness training for employees",
+      "Deploy endpoint detection and response (EDR) solutions",
+      "Review and restrict permissions for scheduled tasks",
+      "Monitor network traffic for unusual patterns"
+    ]
+  },
+  "mitre_local": [
+    {
+      "id": "T1486",
+      "name": "Data Encrypted for Impact",
+      "score": 2
+    }
+  ],
+  "mitre_llm": "Based on the provided summary, here are the key findings mapped to MITRE ATT&CK techniques along with confidence levels and supporting evidence:\n\n1. **Technique ID: T1486 - Data Encrypted for Impact**\n   - **Confidence Level:** High\n   - **Evidence:** The malware was designed to disrupt operations, which often involves encrypting data to render it inaccessible, a common tactic used by threat actors targeting critical infrastructure.\n\n2. **Technique ID: T1041 - Exfiltration Over Command and Control Channel**\n   - **Confidence Level:** High\n   - **Evidence:** The malware was specifically designed to exfiltrate sensitive data, indicating the use of a command and control channel for data transfer.\n\n3. **Technique ID: T1071 - Application Layer Protocol**\n   - **Confidence Level:** Medium\n   - **Evidence:** Given the sophisticated nature of the malware and its targeting of critical infrastructure, it is likely that the attackers used common application layer protocols to communicate with their command and control infrastructure, although specific details were not provided in the summary.\n\n4. **Technique ID: T1203 - Exploitation for Client Execution**\n   - **Confidence Level:** Medium\n   - **Evidence:** The report mentions a sophisticated malware attack, which often involves exploiting vulnerabilities in software to gain initial access, though specific exploitation methods were not detailed.\n\n5. **Technique ID: T1070 - Indicator Removal on Host**\n   - **Confidence Level:** Medium\n   - **Evidence:** The attackers are known for targeting similar sectors, suggesting they may have employed techniques to cover their tracks and remove indicators of compromise, although this was not explicitly stated in the summary.\n\nThese mappings provide a structured approach to understanding the attack methods used in the incident and can guide further investigation and mitigation efforts.",
+  "runbook": "### Remediation Runbook for Cyber Incident Response\n\n#### Step 1: Initial Assessment\n- **Objective:** Determine the scope and impact of the malware attack.\n- **Actions:**\n  - Review logs and alerts from security tools.\n  - Identify affected systems and data.\n  \n```bash\n# Example command to check system logs (Linux)\nsudo cat /var/log/syslog | grep 'malware'\n\n# Example command to check Windows Event Logs\nGet-WinEvent -LogName Security | Where-Object { $_.Message -like \"*malware*\" }\n```\n\n#### Step 2: Isolate Affected Systems\n- **Objective:** Prevent further spread of the malware.\n- **Actions:**\n  - Disconnect affected systems from the network.\n  \n```bash\n# Example command to disable network interface (Linux)\nsudo ifconfig eth0 down\n\n# Example command to disable network adapter (Windows)\nDisable-NetAdapter -Name \"Ethernet\" -Confirm:$false\n```\n\n#### Step 3: Conduct Forensic Analysis\n- **Objective:** Gather evidence and understand the attack vector.\n- **Actions:**\n  - Use forensic tools to analyze affected systems.\n  \n```bash\n# Example command to create a disk image (Linux)\nsudo dd if=/dev/sda of=/path/to/backup.img bs=4M\n\n# Example command to use Sysinternals tools for analysis (Windows)\n.\\SysinternalsSuite\\Procmon.exe\n```\n\n#### Step 4: Identify and Remove Malware\n- **Objective:** Eliminate the malware from affected systems.\n- **Actions:**\n  - Run antivirus or anti-malware tools to clean the systems.\n  \n```bash\n# Example command to run ClamAV (Linux)\nsudo clamscan -r /path/to/affected/directory\n\n# Example command to run Windows Defender (Windows)\nStart-MpScan -ScanType FullScan\n```\n\n#### Step 5: Restore Systems and Data\n- **Objective:** Recover operations and restore data from backups.\n- **Actions:**\n  - Restore systems from clean backups.\n  \n```bash\n# Example command to restore from backup (Linux)\nsudo rsync -av /path/to/backup/ /path/to/restore/\n\n# Example command to restore files using Windows Backup\nwbadmin start recovery -version:<version> -itemtype:File -items:<items>\n```\n\n#### Step 6: Strengthen Security Posture\n- **Objective:** Implement measures to prevent future incidents.\n- **Actions:**\n  - Update software and apply security patches.\n  - Enhance network segmentation and monitoring.\n  \n```bash\n# Example command to update packages (Linux)\nsudo apt-get update && sudo apt-get upgrade\n\n# Example command to enable Windows Firewall (Windows)\nSet-NetFirewallProfile -Profile Domain,Public,Private -Enabled True\n```\n\n#### Step 7: Conduct Post-Incident Review\n- **Objective:** Analyze the incident response and improve processes.\n- **Actions:**\n  - Document findings and lessons learned.\n  - Update incident response plans based on the review.\n\n```bash\n# Example command to create a report (Linux)\necho \"Incident Report - $(date)\" > /path/to/report.txt\n\n# Example command to create a report (Windows)\nNew-Item -Path \"C:\\Reports\\IncidentReport.txt\" -ItemType File -Value \"Incident Report - $(Get-Date)\"\n```\n\n#### Step 8: Communicate with Stakeholders\n- **Objective:** Inform relevant parties about the incident and response.\n- **Actions:**\n  - Prepare communication for internal and external stakeholders.\n  \n```bash\n# Example command to send an email notification (Linux)\necho \"Incident Update\" | mail -s \"Incident Report\" stakeholders@example.com\n\n# Example command to send an email (Windows)\nSend-MailMessage -To \"stakeholders@example.com\" -From \"admin@example.com\" -Subject \"Incident Report\" -"
+}

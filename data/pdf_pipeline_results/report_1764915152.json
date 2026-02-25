@@ -1,0 +1,46 @@
+{
+  "pdf_path": "C:\\Users\\AMRUTHA\\Desktop\\cyber_agents\\data\\samples\\sample_report.pdf",
+  "summary": {
+    "summary": "The report details a recent cyber attack targeting financial institutions, utilizing sophisticated phishing techniques to gain unauthorized access to sensitive information. The attackers employed malware to exfiltrate data and maintain persistence within the network. The report highlights the importance of user education and advanced threat detection systems to mitigate such attacks.",
+    "indicators_of_compromise": {
+      "ips": [
+        "192.168.1.1",
+        "10.0.0.5"
+      ],
+      "domains": [
+        "malicious-site.com",
+        "phishing-domain.org"
+      ],
+      "hashes": [
+        "a1b2c3d4e5f6g7h8i9j0",
+        "1a2b3c4d5e6f7g8h9i0j"
+      ]
+    },
+    "ttps": [
+      "Phishing",
+      "Malware Deployment",
+      "Data Exfiltration",
+      "Credential Harvesting"
+    ],
+    "remediation_suggestions": [
+      "Implement multi-factor authentication for all users.",
+      "Conduct regular security awareness training for employees.",
+      "Deploy advanced threat detection and response tools.",
+      "Regularly update and patch systems to mitigate vulnerabilities."
+    ]
+  },
+  "mitre_local": [
+    {
+      "id": "T1486",
+      "name": "Data Encrypted for Impact",
+      "score": 1
+    },
+    {
+      "id": "T1027",
+      "name": "Obfuscated Files or Information",
+      "score": 1
+    }
+  ],
+  "mitre_llm": "Based on the provided summary, here are the key findings mapped to MITRE ATT&CK techniques, along with confidence levels and supporting evidence:\n\n1. **Phishing Techniques**\n   - **Technique ID:** T1566 - Phishing\n   - **Confidence Level:** High\n   - **Evidence:** The report specifically mentions the use of sophisticated phishing techniques to gain unauthorized access to sensitive information.\n\n2. **Malware for Data Exfiltration**\n   - **Technique ID:** T1041 - Exfiltration Over Command and Control Channel\n   - **Confidence Level:** High\n   - **Evidence:** The attackers employed malware to exfiltrate data, indicating the use of a command and control channel for data transfer.\n\n3. **Persistence Mechanisms**\n   - **Technique ID:** T1547 - Boot or Logon Autostart Execution\n   - **Confidence Level:** Medium\n   - **Evidence:** The report states that the attackers maintained persistence within the network, which often involves techniques for establishing autostart mechanisms.\n\n4. **User Education and Threat Detection**\n   - **Technique ID:** T1203 - Exploitation for Client Execution\n   - **Confidence Level:** Medium\n   - **Evidence:** The emphasis on user education suggests that the attack may have exploited vulnerabilities in user behavior or software, which is often a vector for phishing attacks.\n\n5. **Obfuscated Files or Information**\n   - **Technique ID:** T1027 - Obfuscated Files or Information\n   - **Confidence Level:** Medium\n   - **Evidence:** The report may imply that the malware used in the attack could have employed obfuscation techniques to evade detection, aligning with the local mapping provided.\n\n6. **Data Encrypted for Impact**\n   - **Technique ID:** T1486 - Data Encrypted for Impact\n   - **Confidence Level:** Low\n   - **Evidence:** While the report discusses data exfiltration, it does not explicitly mention encryption of data for impact, making this mapping less certain.\n\n### Summary of Mappings:\n- T1566 - Phishing: High\n- T1041 - Exfiltration Over Command and Control Channel: High\n- T1547 - Boot or Logon Autostart Execution: Medium\n- T1203 - Exploitation for Client Execution: Medium\n- T1027 - Obfuscated Files or Information: Medium\n- T1486 - Data Encrypted for Impact: Low",
+  "runbook": "### Remediation Runbook for Cyber Attack on Financial Institutions\n\n#### Step 1: Incident Identification\n- **Action:** Confirm the presence of phishing attempts and malware within the network.\n- **Command:**\n  ```bash\n  # Check for suspicious emails in the mail logs\n  grep -i \"phishing\" /var/log/mail.log\n  ```\n\n#### Step 2: Isolate Affected Systems\n- **Action:** Disconnect compromised systems from the network to prevent further data exfiltration.\n- **Command:**\n  ```bash\n  # For Linux systems\n  sudo ifconfig eth0 down\n  \n  # For Windows systems (run in PowerShell)\n  Disable-NetAdapter -Name \"Ethernet\" -Confirm:$false\n  ```\n\n#### Step 3: Conduct a Malware Scan\n- **Action:** Use an antivirus or endpoint detection tool to scan for malware.\n- **Command:**\n  ```bash\n  # Example using ClamAV on Linux\n  sudo clamscan -r /path/to/scan\n  \n  # For Windows, using Windows Defender\n  Start-MpScan -ScanType FullScan\n  ```\n\n#### Step 4: Analyze Logs for Indicators of Compromise (IoCs)\n- **Action:** Review system and network logs for signs of unauthorized access or data exfiltration.\n- **Command:**\n  ```bash\n  # Check for unusual login attempts\n  grep \"Failed password\" /var/log/auth.log\n  \n  # Check for outbound connections to suspicious IPs\n  sudo netstat -tulnp\n  ```\n\n#### Step 5: Remove Malware and Restore Systems\n- **Action:** Remove identified malware and restore affected systems from clean backups.\n- **Command:**\n  ```bash\n  # Remove malware (example command, adjust as necessary)\n  sudo apt-get remove --purge <malware-package-name>\n  \n  # Restore from backup (example command)\n  sudo rsync -av /backup/location/ /original/location/\n  ```\n\n#### Step 6: Implement User Education Programs\n- **Action:** Conduct training sessions on phishing awareness and safe email practices.\n- **Command:** \n  - Schedule training sessions and distribute educational materials.\n\n#### Step 7: Enhance Threat Detection Systems\n- **Action:** Implement or upgrade advanced threat detection systems to monitor for phishing and malware.\n- **Command:**\n  ```bash\n  # Example command to install a threat detection tool (e.g., OSSEC)\n  sudo apt-get install ossec-hids\n  ```\n\n#### Step 8: Review and Update Security Policies\n- **Action:** Review and update security policies to include measures against phishing and malware attacks.\n- **Command:** \n  - Document and distribute updated policies to all employees.\n\n#### Step 9: Monitor for Recurrence\n- **Action:** Set up continuous monitoring for signs of similar attacks in the future.\n- **Command:**\n  ```bash\n  # Example of setting up a cron job for regular scans\n  crontab -e\n  # Add the following line for daily scans at midnight\n  0 0 * * * /usr/bin/clamscan -r /path/to/scan\n  ```\n\n#### Step 10: Conduct a Post-Incident Review\n- **Action:** Analyze the incident response process and identify areas for improvement.\n- **Command:** \n  - Schedule a meeting with the incident response team to discuss findings and improvements.\n\n### Notes:\n- Ensure all commands are executed with appropriate permissions and in a safe environment.\n- Document all actions taken during the remediation process for future reference and compliance."
+}

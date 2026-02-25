@@ -1,0 +1,9 @@
+{
+  "techniques": {
+    "T1003": {"name": "OS Credential Dumping"},
+    "T1059": {"name": "Command and Scripting Interpreter"},
+    "T1071": {"name": "Application Layer Protocol"},
+    "T1486": {"name": "Data Encrypted for Impact"},
+    "T1027": {"name": "Obfuscated Files or Information"}
+  }
+}

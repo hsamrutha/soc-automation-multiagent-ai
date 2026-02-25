@@ -1,0 +1,10 @@
+autogen>=0.2.0
+openai>=0.27.0
+langchain>=0.0.300
+python-dotenv>=1.0.0
+pandas>=2.0.0
+pypdf2>=3.0.0
+requests>=2.28.0
+beautifulsoup4>=4.12.0
+tiktoken>=0.4.0
+jupyter>=1.0.0

@@ -1,0 +1,48 @@
+{
+  "pdf_path": "C:\\Users\\AMRUTHA\\Desktop\\cyber_agents\\data\\samples\\sample_report.pdf",
+  "summary": {
+    "summary": "The report details a recent cyber attack targeting financial institutions, utilizing advanced persistent threat (APT) techniques. The attackers employed phishing emails to gain initial access, followed by lateral movement within the network. They exfiltrated sensitive data and deployed ransomware to encrypt files. The report highlights the importance of user training and robust security measures to prevent similar incidents in the future.",
+    "indicators_of_compromise": {
+      "ips": [
+        "192.0.2.1",
+        "203.0.113.5"
+      ],
+      "domains": [
+        "malicious-website.com",
+        "phishing-site.org"
+      ],
+      "hashes": [
+        "abc123hash",
+        "def456hash"
+      ]
+    },
+    "ttps": [
+      "Phishing",
+      "Credential Dumping",
+      "Lateral Movement",
+      "Data Exfiltration",
+      "Ransomware Deployment"
+    ],
+    "remediation_suggestions": [
+      "Implement multi-factor authentication (MFA)",
+      "Conduct regular security awareness training for employees",
+      "Deploy endpoint detection and response (EDR) solutions",
+      "Regularly update and patch systems",
+      "Monitor network traffic for unusual activity"
+    ]
+  },
+  "mitre_local": [
+    {
+      "id": "T1486",
+      "name": "Data Encrypted for Impact",
+      "score": 2
+    },
+    {
+      "id": "T1027",
+      "name": "Obfuscated Files or Information",
+      "score": 1
+    }
+  ],
+  "mitre_llm": "Based on the provided summary, here are the mappings to MITRE ATT&CK techniques along with confidence levels and evidence sentences:\n\n1. **Initial Access**\n   - **Technique ID**: T1566 - Phishing\n   - **Confidence Level**: High\n   - **Evidence Sentence**: The attackers utilized phishing emails to gain initial access to the financial institutions.\n\n2. **Lateral Movement**\n   - **Technique ID**: T1021 - Remote Services\n   - **Confidence Level**: Medium\n   - **Evidence Sentence**: The report indicates that the attackers moved laterally within the network, suggesting the use of remote services for this purpose.\n\n3. **Exfiltration**\n   - **Technique ID**: T1041 - Exfiltration Over Command and Control Channel\n   - **Confidence Level**: Medium\n   - **Evidence Sentence**: The attackers exfiltrated sensitive data, which typically involves using command and control channels for data transfer.\n\n4. **Impact**\n   - **Technique ID**: T1486 - Data Encrypted for Impact\n   - **Confidence Level**: High\n   - **Evidence Sentence**: The report mentions that the attackers deployed ransomware to encrypt files, directly aligning with this technique.\n\n5. **Obfuscation**\n   - **Technique ID**: T1027 - Obfuscated Files or Information\n   - **Confidence Level**: Low\n   - **Evidence Sentence**: While the report does not explicitly mention obfuscation, the use of advanced techniques in APT attacks often involves obfuscation, hence the low confidence.\n\nIn summary, the findings from the report can be effectively mapped to the MITRE ATT&CK framework, highlighting the various stages of the attack and the techniques employed by the adversaries.",
+  "runbook": "### Remediation Runbook for Cyber Attack on Financial Institutions\n\n#### Step 1: Incident Response Team Activation\n- **Action**: Assemble the incident response team and notify relevant stakeholders.\n- **Command**: No specific commands required; follow internal communication protocols.\n\n#### Step 2: Isolate Affected Systems\n- **Action**: Identify and isolate systems that were compromised to prevent further spread of the attack.\n- **Command**: \n```bash\n# For Linux systems\nsudo ifconfig eth0 down\n\n# For Windows systems\nGet-NetAdapter | Disable-NetAdapter -Confirm:$false\n```\n\n#### Step 3: Conduct a Forensic Analysis\n- **Action**: Perform a forensic analysis on the affected systems to identify the attack vector and scope of the breach.\n- **Command**: \n```bash\n# For Linux systems\nsudo cp -r /var/log /path/to/forensic/backup/\n\n# For Windows systems\n# Use a forensic tool like FTK Imager or EnCase to create a disk image.\n```\n\n#### Step 4: Review and Enhance Email Filtering\n- **Action**: Review and enhance email filtering rules to prevent phishing emails from reaching users.\n- **Command**: \n```bash\n# Example command for a mail server (e.g., Postfix)\nsudo postconf -e 'smtpd_recipient_restrictions = permit_mynetworks, reject_unauth_destination, check_recipient_access hash:/etc/postfix/phishing_filter'\nsudo postmap /etc/postfix/phishing_filter\nsudo systemctl restart postfix\n```\n\n#### Step 5: User Training and Awareness\n- **Action**: Conduct user training sessions on recognizing phishing attempts and safe email practices.\n- **Command**: No specific commands required; schedule training sessions and distribute materials.\n\n#### Step 6: Implement Multi-Factor Authentication (MFA)\n- **Action**: Enable multi-factor authentication for all user accounts, especially for remote access.\n- **Command**: \n```bash\n# Example for enabling MFA in a cloud environment (e.g., AWS)\naws iam create-virtual-mfa-device --virtual-mfa-device-name MyMFADevice --outfile /path/to/mfa-device.png\n```\n\n#### Step 7: Monitor Network Traffic\n- **Action**: Set up monitoring for unusual network traffic patterns that may indicate lateral movement or data exfiltration.\n- **Command**: \n```bash\n# Example using tcpdump to monitor traffic\nsudo tcpdump -i eth0 -nn -s0 -A 'tcp port 80 or tcp port 443'\n```\n\n#### Step 8: Review and Update Incident Response Plan\n- **Action**: Review and update the incident response plan based on lessons learned from the attack.\n- **Command**: No specific commands required; conduct a review meeting and document changes.\n\n#### Step 9: Regular Security Audits\n- **Action**: Schedule regular security audits and vulnerability assessments to identify and mitigate risks.\n- **Command**: \n```bash\n# Example command for running a vulnerability scan using OpenVAS\nopenvas-start\n```\n\n#### Step 10: Report and Document Findings\n- **Action**: Document the findings of the incident, including the attack vector, response actions, and recommendations for future prevention.\n- **Command**: No specific commands required; compile a report and distribute to stakeholders.\n\n### Conclusion\nFollowing these remediation steps will help mitigate the impact of the cyber attack and strengthen the organization's defenses against future incidents."
+}

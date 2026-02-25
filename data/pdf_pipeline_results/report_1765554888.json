@@ -1,0 +1,36 @@
+{
+  "pdf_path": "C:\\Users\\AMRUTHA\\AppData\\Local\\Temp\\tmp93qi0d0i.pdf",
+  "summary": {
+    "summary": "**Executive Summary**  \nHelios Hospitality Group (HHG) faced a significant cyber attack from a group called Scattered Spider between August 27 and September 5, 2023. The attackers used social engineering to bypass security measures and deployed ransomware, disrupting operations at HHG properties. Although no large-scale theft of customer data was confirmed, sensitive internal documents were accessed.\n\n**Indicators of Compromise**  \nThe attack involved several malicious IP addresses and domains, including one used to spoof help-desk emails. Specific file hashes linked to the ransomware and credential theft tools were identified, along with logs of unauthorized MFA resets and remote PowerShell executions.\n\n**TTPs**  \nThe attackers employed various techniques, such as phishing for information, using valid accounts to log in, manipulating authentication processes, and deploying ransomware. They also engaged in credential dumping and limited data exfiltration.\n\n**Remediation Recommendations**  \nTo prevent future incidents, HHG should enforce strict verification for MFA resets, implement phishing-resistant authentication methods, segment internal networks, disable unused remote admin tools, conduct regular penetration tests, and enhance monitoring for unusual behavior. Additionally, all privileged credentials should be rotated, and access rights reviewed.",
+    "indicators_of_compromise": {
+      "ips": [],
+      "domains": [],
+      "hashes": []
+    },
+    "ttps": [
+      "credential dumping",
+      "data exfiltration",
+      "phishing",
+      "ransomware"
+    ],
+    "remediation_suggestions": [
+      "Executive Summary**",
+      "Indicators of Compromise**",
+      "Remediation Recommendations**"
+    ]
+  },
+  "mitre_local": [
+    {
+      "id": "T1003",
+      "name": "OS Credential Dumping",
+      "score": 1
+    },
+    {
+      "id": "T1486",
+      "name": "Data Encrypted for Impact",
+      "score": 1
+    }
+  ],
+  "mitre_llm": "- T1003: OS Credential Dumping - The attackers likely accessed and extracted credentials from the operating system to facilitate unauthorized access. Confidence: High.\n\n- T1486: Data Encrypted for Impact - The deployment of ransomware indicates that the attackers encrypted data to disrupt operations at HHG. Confidence: High.\n\n- T1566: Phishing - The use of social engineering to bypass security measures suggests that phishing techniques were employed to gather sensitive information. Confidence: High.\n\n- T1078: Valid Accounts - The attackers used valid accounts to log in, indicating they may have compromised legitimate credentials. Confidence: High.\n\n- T1110: Brute Force - The unauthorized MFA resets may imply attempts to gain access through brute force methods or manipulation of authentication processes. Confidence: Medium.\n\n- T1027: Obfuscated Files or Information - The use of malicious IP addresses and domains, including those for spoofing help-desk emails, suggests obfuscation techniques were employed. Confidence: Medium.\n\n- T1047: Windows Management Instrumentation - The logs of remote PowerShell executions indicate the use of WMI for executing commands remotely. Confidence: Medium.\n\n- T1040: Network Sniffing - Limited data exfiltration may suggest that the attackers monitored network traffic to capture sensitive information. Confidence: Low.",
+  "runbook": "Remediation Runbook for Helios Hospitality Group Cyber Attack\n\nStep 1: Incident Assessment  \nEvaluate the extent of the breach by reviewing logs, identifying compromised accounts, and determining the impact on operations.\n\nStep 2: Containment  \nImmediately isolate affected systems to prevent further spread of ransomware and unauthorized access. Disconnect from the network if necessary.\n\nStep 3: Credential Review  \nRotate all privileged credentials and review access rights for all users. Disable accounts that were compromised or are no longer in use.\n\nStep 4: MFA Verification  \nImplement strict verification processes for Multi-Factor Authentication (MFA) resets. Ensure that all requests are validated through multiple channels.\n\nStep 5: Network Segmentation  \nSegment internal networks to limit lateral movement of attackers and reduce the risk of future breaches.\n\nStep 6: Disable Unused Tools  \nIdentify and disable any unused remote administration tools to minimize potential attack vectors.\n\nStep 7: Phishing-Resistant Authentication  \nImplement phishing-resistant authentication methods, such as hardware tokens or biometric verification, to enhance security.\n\nStep 8: Monitoring Enhancements  \nEnhance monitoring systems to detect unusual behavior, such as unauthorized access attempts or abnormal network traffic.\n\nStep 9: Regular Penetration Testing  \nSchedule regular penetration tests to identify vulnerabilities and assess the effectiveness of security measures.\n\nStep 10: Staff Training  \nConduct training sessions for staff on recognizing phishing attempts and other social engineering tactics to strengthen human defenses.\n\nStep 11: Incident Reporting  \nDocument the incident thoroughly, including the timeline, response actions, and lessons learned. Report findings to relevant stakeholders.\n\nStep 12: Review and Update Policies  \nReview and update security policies and incident response plans based on insights gained from the incident to improve future preparedness."
+}

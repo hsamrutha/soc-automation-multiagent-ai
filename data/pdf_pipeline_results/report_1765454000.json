@@ -1,0 +1,48 @@
+{
+  "pdf_path": "C:\\Users\\AMRUTHA\\AppData\\Local\\Temp\\tmppqk5_893.pdf",
+  "summary": {
+    "summary": "On February 3, 2025, Orion Finance Ltd. suffered a ransomware attack attributed to the BlackFog group. The attack began with a phishing email containing a malicious Excel attachment, which executed a PowerShell script to download additional malware. This led to the encryption of key servers and exfiltration of customer data before encryption. The attack involved lateral movement through SMB and established persistence via a scheduled task.",
+    "indicators_of_compromise": {
+      "ips": [
+        "198.51.100.22",
+        "203.0.113.8"
+      ],
+      "domains": [
+        "secure-update-check.com",
+        "data-dropzone.net"
+      ],
+      "hashes": [
+        "e3b0c44298fc1c149afbf4c8996fb924",
+        "ab7df551414b2e334c884ae0fd1d96cb"
+      ]
+    },
+    "ttps": [
+      "Initial Access: Phishing",
+      "Execution: PowerShell",
+      "Persistence: Scheduled Task",
+      "Lateral Movement: SMB",
+      "Exfiltration: HTTPS"
+    ],
+    "remediation_suggestions": [
+      "Isolate infected endpoints",
+      "Reset domain admin credentials",
+      "Review outbound connections",
+      "Patch systems and reimage if required",
+      "Conduct phishing awareness training"
+    ]
+  },
+  "mitre_local": [
+    {
+      "id": "T1059",
+      "name": "Command and Scripting Interpreter",
+      "score": 1
+    },
+    {
+      "id": "T1486",
+      "name": "Data Encrypted for Impact",
+      "score": 1
+    }
+  ],
+  "mitre_llm": "Based on the provided summary, here are the mappings to MITRE ATT&CK techniques along with confidence levels and evidence sentences:\n\n1. **Technique ID: T1059 - Command and Scripting Interpreter**\n   - **Confidence Level: High**\n   - **Evidence Sentence:** The attack utilized a PowerShell script executed from a malicious Excel attachment, demonstrating the use of a command and scripting interpreter to facilitate the attack.\n\n2. **Technique ID: T1486 - Data Encrypted for Impact**\n   - **Confidence Level: High**\n   - **Evidence Sentence:** The ransomware attack resulted in the encryption of key servers, which aligns with the technique of encrypting data for impact.\n\n3. **Technique ID: T1566 - Phishing**\n   - **Confidence Level: High**\n   - **Evidence Sentence:** The attack was initiated through a phishing email containing a malicious Excel attachment, which is a common method used to deliver malware.\n\n4. **Technique ID: T1071 - Application Layer Protocol**\n   - **Confidence Level: Medium**\n   - **Evidence Sentence:** The use of SMB for lateral movement indicates the exploitation of application layer protocols to facilitate communication between compromised systems.\n\n5. **Technique ID: T1053 - Scheduled Task/Job**\n   - **Confidence Level: Medium**\n   - **Evidence Sentence:** The establishment of persistence via a scheduled task suggests the attackers created a mechanism to maintain access to the compromised environment.\n\n6. **Technique ID: T1041 - Exfiltration Over Command and Control Channel**\n   - **Confidence Level: Medium**\n   - **Evidence Sentence:** The exfiltration of customer data prior to encryption implies that data was sent out over a command and control channel, which is a common tactic in ransomware attacks.\n\nThese mappings provide a comprehensive overview of the techniques used in the attack on Orion Finance Ltd., along with confidence levels based on the evidence provided in the summary.",
+  "runbook": "# Remediation Runbook for Ransomware Attack on Orion Finance Ltd.\n\n## Step 1: Isolate Affected Systems\n- Disconnect all affected systems from the network to prevent further spread of the ransomware and data exfiltration.\n\n```bash\n# For Windows\nGet-NetAdapter | Disable-NetAdapter -Confirm:$false\n\n# For Linux\nsudo ifconfig eth0 down\n```\n\n## Step 2: Identify and Document the Attack Vector\n- Review email logs and identify the phishing email that delivered the malicious Excel attachment. Document the sender, subject, and any other relevant details.\n\n```bash\n# Example command to search email logs (adjust according to your email system)\ngrep \"phishing@example.com\" /var/log/mail.log\n```\n\n## Step 3: Analyze the Malicious Excel Attachment\n- If safe to do so, analyze the malicious Excel file in a controlled environment (sandbox) to understand the PowerShell script and any additional malware it may have downloaded.\n\n## Step 4: Remove Malicious Artifacts\n- Identify and remove the PowerShell script and any other malware that was downloaded. Ensure that you do not delete legitimate files.\n\n```powershell\n# Example PowerShell command to remove a specific malicious script\nRemove-Item -Path \"C:\\Path\\To\\MaliciousScript.ps1\" -Force\n```\n\n## Step 5: Check for Persistence Mechanisms\n- Investigate scheduled tasks and other persistence mechanisms that may have been created by the attackers.\n\n```powershell\n# List scheduled tasks\nGet-ScheduledTask | Where-Object {$_.TaskName -like \"*malicious*\"}\n```\n\n## Step 6: Remove Unauthorized Scheduled Tasks\n- Disable or remove any unauthorized scheduled tasks identified in the previous step.\n\n```powershell\n# Disable a specific scheduled task\nDisable-ScheduledTask -TaskName \"MaliciousTaskName\"\n```\n\n## Step 7: Conduct a Full System Scan\n- Run a full antivirus and anti-malware scan on all affected systems to ensure no remnants of the malware remain.\n\n```bash\n# Example command for Windows Defender\nStart-MpScan -ScanType FullScan\n\n# Example command for Linux using ClamAV\nsudo clamscan -r /path/to/scan\n```\n\n## Step 8: Restore Data from Backups\n- If data was encrypted, restore affected files from clean backups. Ensure that backups are not compromised.\n\n## Step 9: Strengthen Security Posture\n- Implement security measures to prevent future attacks, including:\n  - Employee training on phishing awareness.\n  - Multi-factor authentication (MFA) for critical systems.\n  - Regular software updates and patch management.\n\n## Step 10: Monitor for Anomalous Activity\n- Set up monitoring for unusual activity on the network and systems to detect any signs of re-infection or further compromise.\n\n```bash\n# Example command to monitor logs (adjust according to your logging system)\ntail -f /var/log/syslog\n```\n\n## Step 11: Report the Incident\n- Report the incident to relevant authorities and stakeholders, including law enforcement if necessary.\n\n## Step 12: Conduct a Post-Incident Review\n- After remediation, conduct a review of the incident to identify lessons learned and improve incident response plans."
+}

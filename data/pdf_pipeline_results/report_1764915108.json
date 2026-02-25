@@ -1,0 +1,42 @@
+{
+  "pdf_path": "C:\\Users\\AMRUTHA\\Desktop\\cyber_agents\\data\\samples\\sample_report.pdf",
+  "summary": {
+    "summary": "The report outlines a recent cyber attack targeting financial institutions, utilizing phishing emails to deliver malware. The malware is designed to exfiltrate sensitive data and establish a backdoor for further exploitation. The attack was traced back to a known threat actor group, which has previously targeted similar organizations. The report details the tactics, techniques, and procedures (TTPs) used in the attack, as well as the indicators of compromise identified during the investigation.",
+    "indicators_of_compromise": {
+      "ips": [
+        "192.0.2.1",
+        "203.0.113.5"
+      ],
+      "domains": [
+        "malicious-domain.com",
+        "phishing-site.net"
+      ],
+      "hashes": [
+        "abc123hash",
+        "def456hash"
+      ]
+    },
+    "ttps": [
+      "Phishing",
+      "Malware Delivery",
+      "Data Exfiltration",
+      "Backdoor Installation"
+    ],
+    "remediation_suggestions": [
+      "Implement email filtering to block phishing attempts",
+      "Conduct security awareness training for employees",
+      "Deploy endpoint protection solutions",
+      "Monitor network traffic for unusual activity",
+      "Regularly update and patch systems"
+    ]
+  },
+  "mitre_local": [
+    {
+      "id": "T1486",
+      "name": "Data Encrypted for Impact",
+      "score": 1
+    }
+  ],
+  "mitre_llm": "Based on the provided summary, here are the key findings mapped to MITRE ATT&CK techniques, along with confidence levels and evidence sentences:\n\n1. **Technique: T1566 - Phishing**\n   - **Confidence Level:** High\n   - **Evidence Sentence:** The attack utilized phishing emails to deliver malware, which is a common method for initial access in cyber attacks.\n\n2. **Technique: T1041 - Exfiltration Over Command and Control Channel**\n   - **Confidence Level:** High\n   - **Evidence Sentence:** The malware was designed to exfiltrate sensitive data, indicating the use of a command and control channel for data exfiltration.\n\n3. **Technique: T1203 - Exploitation for Client Execution**\n   - **Confidence Level:** Medium\n   - **Evidence Sentence:** The malware delivery via phishing emails suggests potential exploitation of vulnerabilities in client applications, although specifics were not detailed.\n\n4. **Technique: T1059 - Command and Scripting Interpreter**\n   - **Confidence Level:** Medium\n   - **Evidence Sentence:** The establishment of a backdoor for further exploitation implies the use of command and scripting interpreters, though the exact method was not specified.\n\n5. **Technique: T1071 - Application Layer Protocol**\n   - **Confidence Level:** Medium\n   - **Evidence Sentence:** The backdoor likely communicates over standard application layer protocols, which is typical for maintaining persistence and control.\n\n6. **Technique: T1133 - External Remote Services**\n   - **Confidence Level:** Low\n   - **Evidence Sentence:** While the report indicates a backdoor was established, the specifics of the remote services used are not detailed enough to confirm this technique with high confidence.\n\n7. **Technique: T1499 - Endpoint Denial of Service**\n   - **Confidence Level:** Low\n   - **Evidence Sentence:** There is no direct evidence in the summary to suggest that denial of service was a tactic used, but it could be a potential secondary effect of the malware.\n\nThese mappings provide a structured understanding of the attack's tactics and techniques, aligning them with the MITRE ATT&CK framework for better threat analysis and response planning.",
+  "runbook": "### Remediation Runbook for Cyber Attack on Financial Institutions\n\n#### Step 1: Incident Identification\n- **Action:** Confirm the presence of phishing emails and malware on affected systems.\n- **Command:** Use a mail filter to identify phishing emails.\n```bash\n# Example command for filtering emails in a Linux mail server\ngrep -i \"phishing\" /var/log/mail.log\n```\n\n#### Step 2: Isolate Affected Systems\n- **Action:** Disconnect affected systems from the network to prevent further data exfiltration.\n- **Command:** Use the following command to disable network interfaces (Linux example).\n```bash\n# Disable network interface (replace 'eth0' with the appropriate interface)\nsudo ifconfig eth0 down\n```\n\n#### Step 3: Conduct Malware Analysis\n- **Action:** Analyze the malware to understand its behavior and capabilities.\n- **Command:** Use a sandbox environment or tools like `VirusTotal` for analysis.\n```bash\n# Upload the suspicious file to VirusTotal for analysis\n# (This is a manual step; no command needed)\n```\n\n#### Step 4: Remove Malware\n- **Action:** Use antivirus or endpoint detection and response (EDR) tools to remove the malware.\n- **Command:** Example command for a common antivirus tool (replace with your specific tool).\n```bash\n# Example command for ClamAV\nsudo clamscan --remove --recursive /path/to/affected/directory\n```\n\n#### Step 5: Update Security Measures\n- **Action:** Ensure all systems are updated with the latest security patches and antivirus definitions.\n- **Command:** Update system packages (Linux example).\n```bash\n# Update package lists and upgrade installed packages\nsudo apt update && sudo apt upgrade -y\n```\n\n#### Step 6: Review and Strengthen Email Security\n- **Action:** Implement email filtering and user training to reduce phishing risks.\n- **Command:** Configure email filtering rules (example for Postfix).\n```bash\n# Example command to add a filtering rule in Postfix\necho \"smtpd_recipient_restrictions = check_sender_access hash:/etc/postfix/sender_access\" >> /etc/postfix/main.cf\nsudo postmap /etc/postfix/sender_access\nsudo systemctl restart postfix\n```\n\n#### Step 7: Monitor for Indicators of Compromise (IoCs)\n- **Action:** Set up monitoring for known IoCs related to the attack.\n- **Command:** Use a SIEM tool to create alerts based on IoCs.\n```bash\n# Example command to create an alert in a SIEM (pseudo-command)\nsiem-tool create-alert --ioc \"malicious_ip_address\" --alert-type \"network\"\n```\n\n#### Step 8: Conduct a Post-Incident Review\n- **Action:** Review the incident response process and update policies accordingly.\n- **Command:** Schedule a meeting to discuss findings and improvements.\n```bash\n# Example command to schedule a meeting (using a calendar tool)\ncalendar-tool schedule --date \"YYYY-MM-DD\" --time \"HH:MM\" --participants \"team@example.com\"\n```\n\n#### Step 9: Report Findings\n- **Action:** Document the incident, response actions, and lessons learned.\n- **Command:** Use a documentation tool to create a report.\n```bash\n# Example command to create a report in Markdown format\necho \"# Incident Report\" > incident_report.md\n```\n\n### Conclusion\nFollow these steps to effectively remediate the cyber attack while ensuring that no destructive actions are taken. Regularly review and update your security posture to prevent future incidents."
+}

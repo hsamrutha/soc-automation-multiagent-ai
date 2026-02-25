@@ -1,0 +1,46 @@
+{
+  "pdf_path": "C:\\Users\\AMRUTHA\\Desktop\\cyber_agents\\data\\samples\\sample_report.pdf",
+  "summary": {
+    "summary": "The report details a recent cyber attack targeting a financial institution, where attackers exploited a vulnerability in the institution's web application. The attack resulted in unauthorized access to sensitive customer data. The attackers utilized phishing emails to gain initial access and deployed malware to exfiltrate data. The report outlines the timeline of the attack, the methods used, and the response measures taken by the security team.",
+    "indicators_of_compromise": {
+      "ips": [
+        "192.0.2.1",
+        "203.0.113.5"
+      ],
+      "domains": [
+        "malicious-actor.com",
+        "phishing-site.com"
+      ],
+      "hashes": [
+        "abc123hash",
+        "def456hash"
+      ]
+    },
+    "ttps": [
+      "Initial Access via Phishing",
+      "Exploitation of Web Application Vulnerability",
+      "Data Exfiltration using Malware"
+    ],
+    "remediation_suggestions": [
+      "Implement multi-factor authentication for all users",
+      "Conduct a security audit of web applications",
+      "Train employees on recognizing phishing attempts",
+      "Monitor network traffic for unusual activity",
+      "Update and patch all software vulnerabilities regularly"
+    ]
+  },
+  "mitre_local": [
+    {
+      "id": "T1071",
+      "name": "Application Layer Protocol",
+      "score": 1
+    },
+    {
+      "id": "T1486",
+      "name": "Data Encrypted for Impact",
+      "score": 1
+    }
+  ],
+  "mitre_llm": "Based on the provided summary, here are the key findings mapped to MITRE ATT&CK techniques along with confidence levels and evidence sentences:\n\n1. **Initial Access via Phishing**\n   - **Technique ID**: T1566 - Phishing\n   - **Confidence Level**: High\n   - **Evidence Sentence**: The attackers utilized phishing emails to gain initial access to the financial institution's systems.\n\n2. **Exploitation of Web Application Vulnerability**\n   - **Technique ID**: T1190 - Exploit Public-Facing Application\n   - **Confidence Level**: High\n   - **Evidence Sentence**: The report indicates that attackers exploited a vulnerability in the institution's web application to gain unauthorized access.\n\n3. **Data Exfiltration via Malware**\n   - **Technique ID**: T1041 - Exfiltration Over Command and Control Channel\n   - **Confidence Level**: High\n   - **Evidence Sentence**: The attackers deployed malware to exfiltrate sensitive customer data from the institution.\n\n4. **Use of Application Layer Protocol for Communication**\n   - **Technique ID**: T1071 - Application Layer Protocol\n   - **Confidence Level**: Medium\n   - **Evidence Sentence**: The report suggests that the attackers may have used application layer protocols for command and control communications during the attack.\n\n5. **Data Encrypted for Impact**\n   - **Technique ID**: T1486 - Data Encrypted for Impact\n   - **Confidence Level**: Low\n   - **Evidence Sentence**: While the report mentions data exfiltration, there is no direct evidence that data was encrypted for impact; this mapping is speculative based on potential attacker behavior.\n\nOverall, the mappings reflect the techniques used in the attack as described in the summary, with confidence levels based on the clarity and specificity of the evidence provided.",
+  "runbook": "### Remediation Runbook for Cyber Attack Response\n\n#### Step 1: Incident Identification and Containment\n- **Objective**: Identify the extent of the breach and contain the attack.\n- **Actions**:\n  1. Review logs for suspicious activity.\n  2. Isolate affected systems from the network.\n  \n```bash\n# For Linux systems, to check for suspicious processes\nps aux | grep -i suspicious_process_name\n\n# For Windows systems, to check for suspicious processes\nGet-Process | Where-Object { $_.Name -like \"*suspicious_process_name*\" }\n```\n\n#### Step 2: Assess and Mitigate Vulnerabilities\n- **Objective**: Identify and patch vulnerabilities exploited during the attack.\n- **Actions**:\n  1. Conduct a vulnerability scan on the web application.\n  2. Apply patches and updates to the web application and underlying systems.\n  \n```bash\n# For Linux systems, to update packages\nsudo apt update && sudo apt upgrade\n\n# For Windows systems, to check for Windows updates\nGet-WindowsUpdate\n```\n\n#### Step 3: Remove Malware and Malicious Artifacts\n- **Objective**: Ensure that all malware and backdoors are removed from the systems.\n- **Actions**:\n  1. Run antivirus and anti-malware scans.\n  2. Manually check for and remove any suspicious files or processes.\n  \n```bash\n# For Linux systems, to run ClamAV\nsudo clamscan -r /path/to/scan\n\n# For Windows systems, to run Windows Defender\nStart-MpScan -ScanType FullScan\n```\n\n#### Step 4: Strengthen Email Security\n- **Objective**: Prevent future phishing attacks.\n- **Actions**:\n  1. Implement email filtering solutions.\n  2. Educate employees on recognizing phishing attempts.\n  \n```bash\n# Example command to configure spam filtering (depends on email server)\n# This is a placeholder; actual commands will vary based on the email server used.\n```\n\n#### Step 5: Monitor and Analyze Network Traffic\n- **Objective**: Detect any further malicious activity.\n- **Actions**:\n  1. Set up network monitoring tools to analyze traffic patterns.\n  2. Look for unusual outbound connections that may indicate data exfiltration.\n  \n```bash\n# For Linux systems, to monitor network connections\nsudo netstat -tulnp\n\n# For Windows systems, to monitor network connections\nGet-NetTCPConnection | Where-Object { $_.State -eq \"Established\" }\n```\n\n#### Step 6: Review and Update Incident Response Plan\n- **Objective**: Improve future response capabilities.\n- **Actions**:\n  1. Conduct a post-incident review to identify gaps in the response.\n  2. Update the incident response plan based on lessons learned.\n  \n```bash\n# No specific commands; this is a documentation task.\n```\n\n#### Step 7: Communicate with Stakeholders\n- **Objective**: Keep stakeholders informed about the incident and response actions.\n- **Actions**:\n  1. Prepare a report detailing the incident, response actions, and future prevention measures.\n  2. Notify affected customers if sensitive data was compromised.\n\n```bash\n# No specific commands; this is a communication task.\n```\n\n#### Step 8: Continuous Monitoring and Improvement\n- **Objective**: Ensure ongoing security posture improvement.\n- **Actions**:\n  1. Implement continuous monitoring solutions.\n  2. Regularly review security policies and training programs.\n\n```bash\n# No specific commands; this is an ongoing process.\n```\n\n### Conclusion\nFollow these steps methodically to ensure a comprehensive response to the cyber attack while minimizing the risk of further incidents. Regularly review and update your security measures to adapt to evolving threats."
+}
